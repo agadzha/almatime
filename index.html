@@ -93,7 +93,39 @@ body.jury-on{padding-bottom:155px}
 #change,#numbers,#photowalk{scroll-margin-top:80px}
 @media(max-width:420px){#juryDock{padding:9px 10px}#juryDock button{padding:6px 9px}#juryDock .jury-caption{font-size:.78rem}}
 @media print{#juryDock{display:none!important}}
-</style></head><body><header><b>ALMA<span style="color:#d9b77b">TIME</span></b><nav><a class="nav-change" href="#change" data-t="diffNav"></a><a href="#numbers" data-t="dataNav"></a><a href="#explore" data-t="nav1"></a><a href="#research" data-t="nav2"></a></nav><button id="lang">RU</button></header><main><div class="hero"><svg class="mountains" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#152b29"/><stop offset="1" stop-color="#9a9972"/></linearGradient></defs><rect width="1200" height="700" fill="url(#sky)"/><circle cx="900" cy="170" r="78" fill="#e5c88d" opacity=".65"/><path d="M0 460L180 220 280 340 450 130 610 340 760 160 1000 410 1200 240V700H0" fill="#526b60"/><path d="M340 265L450 130 540 250 450 210 410 250Z M680 255L760 160 845 270 760 220Z" fill="#d9dfcf"/><path d="M0 490L250 360 440 480 670 330 900 470 1200 350V700H0" fill="#263e35"/><path d="M0 560Q300 470 600 550T1200 510V700H0" fill="#142821"/><g stroke="#d9b77b" opacity=".22" fill="none"><path d="M0 590L1200 590M0 630L1200 630M0 680L1200 680M600 530L200 700M600 530L500 700M600 530L800 700M600 530L1100 700"/></g></svg><div><div class="eyebrow" data-t="tag"></div><h1>ALMATIME</h1><h3 data-t="subtitle"></h3><p data-t="intro"></p><div class="hero-actions"><a class="btn primary" href="#change" data-t="start"></a><a class="btn" href="#change" id="heroGuide" data-t="playFromHero"></a><a class="btn" href="#photowalk" id="heroPhoto">Қала фотоларда</a><button class="btn" type="button" id="juryLaunch">90 секундта таныстыру</button></div></div></div><section id="change">
+</style><link rel="stylesheet" href="./terrain/scene.css"></head><body><header><b>ALMA<span style="color:#d9b77b">TIME</span></b><nav><a class="nav-change" href="#change" data-t="diffNav"></a><a href="#numbers" data-t="dataNav"></a><a href="#explore" data-t="nav1"></a><a href="#research" data-t="nav2"></a></nav><button id="lang">RU</button></header><main><div class="hero"><svg class="mountains" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#152b29"/><stop offset="1" stop-color="#9a9972"/></linearGradient></defs><rect width="1200" height="700" fill="url(#sky)"/><circle cx="900" cy="170" r="78" fill="#e5c88d" opacity=".65"/><path d="M0 460L180 220 280 340 450 130 610 340 760 160 1000 410 1200 240V700H0" fill="#526b60"/><path d="M340 265L450 130 540 250 450 210 410 250Z M680 255L760 160 845 270 760 220Z" fill="#d9dfcf"/><path d="M0 490L250 360 440 480 670 330 900 470 1200 350V700H0" fill="#263e35"/><path d="M0 560Q300 470 600 550T1200 510V700H0" fill="#142821"/><g stroke="#d9b77b" opacity=".22" fill="none"><path d="M0 590L1200 590M0 630L1200 630M0 680L1200 680M600 530L200 700M600 530L500 700M600 530L800 700M600 530L1100 700"/></g></svg><div><div class="eyebrow" data-t="tag"></div><h1>ALMATIME</h1><h3 data-t="subtitle"></h3><p data-t="intro"></p><div class="hero-actions"><a class="btn primary" href="#change" data-t="start"></a><a class="btn" href="#change" id="heroGuide" data-t="playFromHero"></a><a class="btn" href="#terrainScene" id="heroTerrain" data-terrain="link">3D көрініс</a><a class="btn" href="#photowalk" id="heroPhoto">Қала фотоларда</a><button class="btn" type="button" id="juryLaunch">90 секундта таныстыру</button></div></div></div><section id="terrainScene" aria-labelledby="terrainTitle">
+ <div class="eyebrow" data-terrain="tag">01 / ЖЕР БЕДЕРІ</div>
+ <h2 id="terrainTitle" data-terrain="title">Таудың етегінде өскен қала</h2>
+ <p data-terrain="intro">Алматының жер бедері және қаланың өсуі.</p>
+ <div class="terrain-console">
+  <div class="terrain-pane">
+   <div class="terrain-screen" id="terrainScreen">
+    <canvas id="terrainCanvas" role="img" aria-label="Алматының жер бедері"></canvas>
+    <div class="terrain-top" aria-hidden="true"><span data-terrain="dem">SRTM</span><span id="terrainView"></span></div>
+   </div>
+   <p class="terrain-disclaimer" id="terrainNote">Нақты биіктік деректері (SRTM).</p>
+  </div>
+  <div class="terrain-evidence">
+   <div class="eyebrow" data-terrain="maps">LANDSAT / GHS-BUILT</div>
+   <h3 data-terrain="compare">1975 пен 2014: не өзгерді?</h3>
+   <div class="terrain-compare" id="terrainCompare">
+    <img src="./terrain/2014.webp" id="terrainLate" alt="2014" width="397" height="265" loading="lazy">
+    <img src="./terrain/1975.webp" id="terrainEarly" alt="1975" width="397" height="265" loading="lazy">
+    <span class="terrain-line" aria-hidden="true"></span>
+   </div>
+   <div class="terrain-years" aria-hidden="true"><span>1975</span><span>2014</span></div>
+   <input id="terrainRange" type="range" min="0" max="100" step="1" value="50" aria-label="1975 және 2014 карталарын салыстыру" aria-describedby="terrainLesson">
+   <p class="terrain-lesson" id="terrainLesson" data-terrain="instruction">Күлгін аумақты салыстыр.</p>
+   <div class="terrain-actions">
+    <button type="button" id="terrainReplay" class="primary">Көріністі ойнату</button>
+    <button type="button" id="terrainMode">2D-ге ауысу</button>
+   </div>
+  </div>
+ </div>
+ <p class="terrain-sources"><span data-terrain="sources">Деректер: </span><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen / AWS Terrain Tiles (SRTM)</a><span data-terrain="and"> және </span><a href="https://doi.org/10.1029/2021EA001664" target="_blank" rel="noopener">Amey et al. (2021)</a><span data-terrain="crop"> (1a-сурет, CC BY 4.0).</span></p>
+ <noscript><p>Интерактивті көрініс үшін JavaScript керек. / Для управления сценой нужен JavaScript.</p></noscript>
+</section>
+<section id="change">
 <div class="eyebrow" data-t="stepSat"></div>
 <h2 data-t="diffTitle">Алматының өсуі</h2>
 <p data-t="diffIntro"></p>
@@ -452,4 +484,4 @@ function setupRoute(){
  };
 }
 
-setupRoute();render();</script></body></html>
+setupRoute();render();</script><script defer src="./terrain/dem.js"></script><script defer src="./terrain/scene.js"></script></body></html>
